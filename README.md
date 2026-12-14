@@ -36,7 +36,7 @@ GitHub Pages deploys the validated artifact as one release.
 
 GitHub may delay scheduled jobs; Pages/browser caches can also delay visibility.
 This is eventual publication, not a real-time webhook or an exact 15-minute SLA.
-An unchanged source causes no commit or deployment. Public GitHub Actions provide
+An unchanged source causes no scheduled commit or deployment. A manual **Run workflow** re-downloads and revalidates the current source, then deploys it. The runner checks the three example public URLs after deployment, including content types and hashes. Public GitHub Actions provide
 their own short-lived repository token; no copied desktop or dashboard secret is
 needed. The source application repository stays separate and is never made public.
 
@@ -88,3 +88,25 @@ inactivity; each successful source refresh commits changed snapshots, but if the
 source stops for an extended period, review the workflow's enabled state as well.
 
 The safety/rollback tests were run in the separate local publishing workspace before this repository was published. The workflow embeds the same validated fetch/copy logic; it does not import private application code.
+
+## Initial verification — December 13, 2026 Pacific
+
+GitHub Pages deployment succeeded. Anonymous HTTP returned 200 with
+`application/json; charset=utf-8`; all three files parsed as valid JSON:
+
+| File | Bytes | Matches |
+| --- | ---: | ---: |
+| `latest.json` | 14,236,597 | 63 |
+| `2026-12-14.json` | 1,305,309 | 4 |
+| `2026-12-18.json` | 1,170,873 | 4 |
+
+Their source refresh is `2026-12-14T01:26:40.921Z` and source generation is
+`2026-12-14T01:32:34.149Z`. Check the current manifest for subsequent releases.
+
+**ChatGPT web-reader access is not verified as working.** The actual web reader
+returned internal retrieval errors for Pages JSON, the small manifest, GitHub
+repository pages and raw GitHub URLs. Ordinary anonymous HTTP worked. The exact
+reader failure is not established; switching hosts has not demonstrated a fix.
+If a ChatGPT session cannot browse the file, download and attach a matchday JSON
+file for analysis. Treat any claims of successful browsing as unverified unless
+that session actually returns the file contents.

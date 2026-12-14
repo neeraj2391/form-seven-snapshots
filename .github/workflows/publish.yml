@@ -32,7 +32,7 @@ jobs:
       - name: Fetch and validate a new public snapshot
         id: sync
         run: |
-          python3 - --github-output "$GITHUB_OUTPUT" <<'PY'
+          python3 - --github-output "$GITHUB_OUTPUT" ${{ github.event_name == 'workflow_dispatch' && '--verify-source' || '' }} <<'PY'
           """Copy a validated public API release into a static Pages artifact.
           
           No sports calculations, collector access, account APIs or source-repo credentials.
@@ -139,7 +139,7 @@ jobs:
               return refresh['lastSuccessfulRefreshAt'],health['deployment']['buildId']
           
           
-          def publish(output, fetcher=fetch):
+          def publish(output, fetcher=fetch, verify_source=False):
               output=pathlib.Path(output).resolve()
               manifest_path=output/'snapshots/manifest.json'
               previous=json.loads(manifest_path.read_text()) if manifest_path.exists() else None
@@ -147,7 +147,7 @@ jobs:
               refresh_at,build=health_identity(health)
               if previous:
                   if utc(refresh_at)<utc(previous['sourceRefreshAt']): raise ValueError('Refusing source rollback')
-                  if refresh_at==previous['sourceRefreshAt'] and build==previous['sourceBuildId']:
+                  if not verify_source and refresh_at==previous['sourceRefreshAt'] and build==previous['sourceBuildId']:
                       return {'changed':False,'sourceRefreshAt':refresh_at,'reason':'Already published this validated source build'}
               raw,latest=fetcher('/api/analysis')
               validate(latest,refresh_at)
@@ -195,7 +195,8 @@ jobs:
           
           def main():
               parser=argparse.ArgumentParser();parser.add_argument('--output',default=str(ROOT/'site'));parser.add_argument('--github-output')
-              args=parser.parse_args();result=publish(args.output)
+              parser.add_argument('--verify-source',action='store_true')
+              args=parser.parse_args();result=publish(args.output,verify_source=args.verify_source)
               if args.github_output:
                   with open(args.github_output,'a') as stream:stream.write('changed='+str(result['changed']).lower()+'\n')
               print(json.dumps(result))
@@ -225,3 +226,31 @@ jobs:
         if: steps.sync.outputs.changed == 'true' || github.event_name != 'schedule'
         id: deployment
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+      - name: Verify published raw JSON from the runner
+        if: steps.deployment.outcome == 'success'
+        env:
+          PAGES_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,time,urllib.request
+          base=os.environ['PAGES_URL'].rstrip('/')+'/'
+          manifest=json.loads(pathlib.Path('site/snapshots/manifest.json').read_text())
+          for name in ['latest.json','2026-12-14.json','2026-12-18.json']:
+              item=next(i for i in manifest['files'] if i['path']=='snapshots/'+name)
+              for attempt in range(6):
+                  try:
+                      request=urllib.request.Request(base+item['path']+'?verification='+os.environ['GITHUB_RUN_ID'],headers={'Accept':'application/json','Cache-Control':'no-cache'})
+                      with urllib.request.urlopen(request,timeout=45) as response:
+                          content=response.read()
+                          assert response.status==200
+                          assert response.headers.get_content_type()=='application/json'
+                          assert len(content)==item['bytes']
+                          assert hashlib.sha256(content).hexdigest()==item['sha256']
+                          data=json.loads(content)
+                          assert data['lastSuccessfulRefreshAt']==item['sourceRefreshAt']
+                          print(json.dumps({'path':item['path'],'status':200,'contentType':response.headers.get_content_type(),'bytes':len(content),'sourceRefreshAt':data['lastSuccessfulRefreshAt'],'matchCount':len(data['matches'])}))
+                      break
+                  except Exception:
+                      if attempt==5:raise
+                      time.sleep(5)
+          PY
