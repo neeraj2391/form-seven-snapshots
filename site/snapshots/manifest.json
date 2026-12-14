@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.0",
+  "publishedSnapshotGeneratedAt": "2026-12-14T01:51:50.849584+00:00",
+  "source": "https://premier-league-form-seven-sg.shadybread18.chatgpt.site",
+  "sourceRefreshAt": "2026-12-14T01:26:40.921Z",
+  "sourceBuildId": "b523c2fd87b5794a76d46021f5dedf931f691bf8105eef6917e90910b37fbb37",
+  "files": [
+    {
+      "path": "snapshots/2026-12-14.json",
+      "bytes": 1305309,
+      "sha256": "f3e706a4685292e755ad4ce1e8404e04917e241ec9523b4a91f88341434d5567",
+      "generatedAt": "2026-12-14T01:32:34.149Z",
+      "sourceRefreshAt": "2026-12-14T01:26:40.921Z",
+      "matchCount": 4
+    },
+    {
+      "path": "snapshots/2026-12-18.json",
+      "bytes": 1170873,
+      "sha256": "780b43befaf8616249e4c9328fa3d0389967b4c66030e994c277305877c3daaa",
+      "generatedAt": "2026-12-14T01:32:34.149Z",
+      "sourceRefreshAt": "2026-12-14T01:26:40.921Z",
+      "matchCount": 4
+    },
+    {
+      "path": "snapshots/2026-12-19.json",
+      "bytes": 5925407,
+      "sha256": "94024a63f08d2d7cf4a506b1f5553616aaaa8c26812141a7ec8ea584c7bb4213",
+      "generatedAt": "2026-12-14T01:32:34.149Z",
+      "sourceRefreshAt": "2026-12-14T01:26:40.921Z",
+      "matchCount": 21
+    },
+    {
+      "path": "snapshots/2026-12-20.json",
+      "bytes": 6169948,
+      "sha256": "935efc366bad0e0ed1245b105991fd82024057f268badb7c0d163255ae367f97",
+      "generatedAt": "2026-12-14T01:32:34.149Z",
+      "sourceRefreshAt": "2026-12-14T01:26:40.921Z",
+      "matchCount": 22
+    },
+    {
+      "path": "snapshots/2026-12-21.json",
+      "bytes": 665198,
+      "sha256": "01bf3a46682efcd367bf40229dc5c2cb63622789dbf27a410c5f6a75f4e92926",
+      "generatedAt": "2026-12-14T01:32:34.149Z",
+      "sourceRefreshAt": "2026-12-14T01:26:40.921Z",
+      "matchCount": 2
+    },
+    {
+      "path": "snapshots/2026-12-26.json",
+      "bytes": 1418365,
+      "sha256": "3d1d9202187940f0a18c4b4677146d95045c5ae8907a6578d1108bc8bc834ad9",
+      "generatedAt": "2026-12-14T01:32:34.149Z",
+      "sourceRefreshAt": "2026-12-14T01:26:40.921Z",
+      "matchCount": 7
+    },
+    {
+      "path": "snapshots/2026-12-27.json",
+      "bytes": 680978,
+      "sha256": "aefedc616361b0b14e823efdd774fcab02780b9170d11119d42a926b9af4e256",
+      "generatedAt": "2026-12-14T01:32:34.149Z",
+      "sourceRefreshAt": "2026-12-14T01:26:40.921Z",
+      "matchCount": 3
+    },
+    {
+      "path": "snapshots/latest.json",
+      "bytes": 14236597,
+      "sha256": "1dfafffcd538c9450153080ab86ca5c2b420c2db9ed3523d68d91abc36717e39",
+      "generatedAt": "2026-12-14T01:32:34.149Z",
+      "sourceRefreshAt": "2026-12-14T01:26:40.921Z",
+      "matchCount": 63
+    }
+  ],
+  "notes": [
+    "JSON files preserve the existing analysis API schema and exact response bytes.",
+    "Date files no longer in the rolling source window retain their last valid snapshot; they are not a final-results ledger."
+  ]
+}

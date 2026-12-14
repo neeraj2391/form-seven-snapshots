@@ -1,0 +1,227 @@
+name: Publish validated Form Seven snapshots
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  push:
+    branches: [main]
+    paths-ignore: ['site/**']
+
+concurrency:
+  group: form-seven-snapshot-pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out snapshot-only repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Fetch and validate a new public snapshot
+        id: sync
+        run: |
+          python3 - --github-output "$GITHUB_OUTPUT" <<'PY'
+          """Copy a validated public API release into a static Pages artifact.
+          
+          No sports calculations, collector access, account APIs or source-repo credentials.
+          Every byte is staged and checked before replacing site/. Pages publication is a
+          separate atomic artifact deployment, so a failed fetch never replaces live data.
+          """
+          import argparse
+          import datetime as dt
+          import hashlib
+          import json
+          import math
+          import os
+          import pathlib
+          import re
+          import shutil
+          import tempfile
+          import time
+          import urllib.error
+          import urllib.request
+          
+          ROOT = pathlib.Path.cwd()
+          CONFIG = {'source': 'https://premier-league-form-seven-sg.shadybread18.chatgpt.site', 'requiredDates': ['2026-12-14', '2026-12-18'], 'schemaVersion': '1.0', 'maxResponseBytes': 80000000, 'maxSiteBytes': 900000000}
+          ALLOWED = set(['BTTS', 'Handicap', 'Match goals', 'Result', 'Team goals', 'active', 'advancedStatisticsLastCheckedAt', 'advancedStatisticsProviderStatus', 'assists', 'average', 'away', 'awayGoals', 'awayTeam', 'awayWin', 'baselineBrier', 'baselineLogLoss', 'bins', 'brier', 'brierDifference95', 'btts', 'chancesCreated', 'checkedAt', 'clock', 'closed', 'competition', 'completedAt', 'conditionalOnStarting', 'confirmed', 'contractKey', 'contractTermsUrl', 'contracts', 'corners', 'date', 'dateFilterTimezone', 'definition', 'draw', 'draws', 'ece', 'eligibleForShortlist', 'entryCostTargetIncludingFees', 'eventId', 'eventSlug', 'expected', 'expectedAwayGoals', 'expectedCountIfStarting', 'expectedHomeGoals', 'expectedMinutesIfStarting', 'expectedStatus', 'extendedFittedAt', 'extendedModelFittedAt', 'family', 'fetchedAt', 'field', 'filter', 'fittedAt', 'fixtureId', 'fixtureKey', 'fixtureWindowEnd', 'fixtureWindowStart', 'fixturesFetchedAt', 'folds', 'formFetchedAt', 'freshness', 'generatedAt', 'goalModel', 'goalModelFittedAt', 'goals', 'goalsAgainst', 'goalsFor', 'headToHead', 'historicalPlayerStatistics', 'home', 'homeGoals', 'homeTeam', 'homeWin', 'id', 'injuriesAndSuspensions', 'kickoffUTC', 'kind', 'label', 'lastSuccessfulRefreshAt', 'latestTrainingKickoffUTC', 'league', 'limitations', 'line', 'lines', 'lineups', 'liquidity', 'liquidityStatus', 'logLoss', 'losses', 'lowScoreDependence', 'marketFetchedAt', 'marketId', 'matchCount', 'matches', 'metrics', 'minutesBasis', 'models', 'n', 'name', 'news', 'noMaximumLossDerived', 'noProbability', 'note', 'observationFixtureIds', 'observed', 'opponentMultiplier', 'outcomes', 'overProbabilitiesIfStarting', 'overall', 'playerId', 'playerRateInputs', 'players', 'polymarketUS', 'position', 'predicted', 'previousStarts', 'probability', 'projectedScorelines', 'question', 'quoteUpdatedAt', 'rank', 'ratePer90', 'reasons', 'recentForm', 'redCards', 'refresh', 'regulationMinutes', 'resultSnapshotFetchedAt', 'sampleSize', 'scenarioHigh', 'scenarioLow', 'scheduledFor', 'schemaVersion', 'scope', 'score', 'selections', 'shotInformed', 'shots', 'shotsOnTarget', 'slug', 'snapshotCheckedAt', 'source', 'sourceType', 'sourceUpdatedAt', 'sourceUrl', 'sources', 'sportsMarketType', 'startedAt', 'starter', 'state', 'statistics', 'statisticsSnapshotCheckedAt', 'statisticsVerifiedAt', 'status', 'supported', 'teamSide', 'teamStatisticsCheckedAt', 'teams', 'timezone', 'total', 'url', 'validation', 'venue', 'verifiedAt', 'wins', 'xg', 'xgAgainst', 'xgFetchedAt', 'xgSourceLastCheckedAt', 'xgStatus', 'yellowCards', 'yesAsk', 'yesBid'])
+          TOP = {'schemaVersion','generatedAt','lastSuccessfulRefreshAt','refresh','scope','limitations','historicalPlayerStatistics','matches','filter'}
+          PRIVATE = {'apikey','secret','secretkey','token','accesstoken','refreshtoken','authorization','password','privatekey','email','accountid','balance','balances','orders','fills','trades','ledger','shadowledger','credentials'}
+          EMAIL = re.compile(r'\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b', re.I)
+          SECRET = re.compile(r'\b(?:gh[pousr]_[A-Za-z0-9]{25,}|github_pat_[A-Za-z0-9_]{25,}|sk-(?:proj-)?[A-Za-z0-9_-]{25,}|AKIA[A-Z0-9]{16}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----)')
+          
+          
+          def utc(value):
+              if not isinstance(value,str): raise ValueError('Missing timestamp')
+              parsed = dt.datetime.fromisoformat(value.replace('Z','+00:00'))
+              if parsed.tzinfo is None: raise ValueError('Timestamp has no timezone')
+              return parsed.astimezone(dt.timezone.utc)
+          
+          
+          def scan(value, path=()):
+              if isinstance(value,dict):
+                  for key,child in value.items():
+                      normalized = re.sub('[^a-z]','',key.lower())
+                      if normalized in PRIVATE: raise ValueError('Forbidden private field: '+key)
+                      numeric = key.isdigit() and (path==('historicalPlayerStatistics',) or (path and path[-1]=='teams'))
+                      if key not in ALLOWED and not numeric: raise ValueError('Unreviewed schema field: '+key)
+                      scan(child,path+(key,))
+              elif isinstance(value,list):
+                  for child in value: scan(child,path)
+              elif isinstance(value,str):
+                  if EMAIL.search(value) or SECRET.search(value): raise ValueError('Potential credential or personal contact data; publication blocked')
+              elif isinstance(value,float) and not math.isfinite(value):
+                  raise ValueError('Non-finite statistic')
+          
+          
+          def validate(data, refresh_at, date=None, allow_empty=False):
+              if set(data)!=TOP or data['schemaVersion']!=CONFIG['schemaVersion']: raise ValueError('Unreviewed top-level schema')
+              scan(data)
+              if data['refresh']['status']!='validated': raise ValueError('Source refresh is not validated')
+              if data['lastSuccessfulRefreshAt']!=refresh_at or utc(data['refresh']['completedAt'])!=utc(refresh_at): raise ValueError('Mixed source refreshes')
+              if utc(data['generatedAt'])<utc(refresh_at): raise ValueError('Export predates source validation')
+              matches=data['matches']
+              if data['scope']['matchCount']!=len(matches): raise ValueError('Wrong match count')
+              if not matches and not allow_empty: raise ValueError('Unexpectedly empty source')
+              if len({m['fixtureId'] for m in matches})!=len(matches): raise ValueError('Duplicate fixtures')
+              if data['filter']['date']!=date or data['filter']['timezone']!='UTC': raise ValueError('Incorrect UTC date filter')
+              for match in matches:
+                  if date and not match['kickoffUTC'].startswith(date): raise ValueError('Mixed matchdays')
+                  utc(match['kickoffUTC'])
+                  if len(match['teams'])!=2 or not match['fixtureId'].isdigit(): raise ValueError('Invalid fixture identity')
+                  goals=match['models']['goalModel']
+                  if abs(sum(goals[k] for k in ('homeWin','draw','awayWin'))-1)>1e-7: raise ValueError('Incoherent saved result probabilities')
+                  for team in match['teams']:
+                      for player in team['players']:
+                          if any(gid not in data['historicalPlayerStatistics'] for gid in player['observationFixtureIds']): raise ValueError('Missing player history reference')
+              return data
+          
+          
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs): return None
+          
+          
+          def fetch(path):
+              # Fixed, public, read-only source. No Cookie, Authorization or API key.
+              url=CONFIG['source']+path
+              request=urllib.request.Request(url,headers={'Accept':'application/json','User-Agent':'FormSeven-Static-Snapshot-Publisher/1.0','Cache-Control':'no-cache'})
+              for attempt in range(3):
+                  try:
+                      with urllib.request.build_opener(NoRedirect).open(request,timeout=75) as response:
+                          if response.status!=200 or response.headers.get_content_type()!='application/json': raise ValueError('Source did not return HTTP 200 JSON')
+                          raw=response.read(CONFIG['maxResponseBytes']+1)
+                          if len(raw)>CONFIG['maxResponseBytes']: raise ValueError('Source response exceeds size limit')
+                          data=json.loads(raw,parse_constant=lambda _: (_ for _ in ()).throw(ValueError('Non-finite JSON')))
+                          return raw,data
+                  except urllib.error.HTTPError as error:
+                      if error.code not in (429,500,502,503,504) or attempt==2: raise ValueError('Source HTTP '+str(error.code)) from None
+                  except (OSError,urllib.error.URLError):
+                      if attempt==2: raise
+                  time.sleep(2**attempt)
+          
+          
+          def health_identity(health):
+              refresh=health.get('dataRefresh',{})
+              if health.get('status')!='ok' or refresh.get('status')!='validated' or refresh.get('stale'):
+                  raise ValueError('Source is not healthy and validated')
+              utc(refresh['lastSuccessfulRefreshAt'])
+              return refresh['lastSuccessfulRefreshAt'],health['deployment']['buildId']
+          
+          
+          def publish(output, fetcher=fetch):
+              output=pathlib.Path(output).resolve()
+              manifest_path=output/'snapshots/manifest.json'
+              previous=json.loads(manifest_path.read_text()) if manifest_path.exists() else None
+              _,health=fetcher('/api/health')
+              refresh_at,build=health_identity(health)
+              if previous:
+                  if utc(refresh_at)<utc(previous['sourceRefreshAt']): raise ValueError('Refusing source rollback')
+                  if refresh_at==previous['sourceRefreshAt'] and build==previous['sourceBuildId']:
+                      return {'changed':False,'sourceRefreshAt':refresh_at,'reason':'Already published this validated source build'}
+              raw,latest=fetcher('/api/analysis')
+              validate(latest,refresh_at)
+              days=sorted({m['kickoffUTC'][:10] for m in latest['matches']})
+              if days!=sorted(health['availableMatchdaysUTC']): raise ValueError('Source day index mismatch')
+              with tempfile.TemporaryDirectory(prefix='.snapshot-stage-',dir=output.parent) as tmp:
+                  stage=pathlib.Path(tmp)/'site'
+                  if output.exists(): shutil.copytree(output,stage)
+                  else: stage.mkdir()
+                  snapshots=stage/'snapshots';snapshots.mkdir(exist_ok=True)
+                  (snapshots/'latest.json').write_bytes(raw)
+                  for date in sorted(set(days)|{d for d in CONFIG['requiredDates'] if not (snapshots/(d+'.json')).exists()}):
+                      day_raw,day=fetcher('/api/analysis?date='+date)
+                      validate(day,refresh_at,date,allow_empty=date not in days)
+                      expected={m['fixtureId'] for m in latest['matches'] if m['kickoffUTC'].startswith(date)}
+                      if {m['fixtureId'] for m in day['matches']}!=expected: raise ValueError('Incomplete matchday export')
+                      # Reuse the existing API's exact bytes and schema. No statistics calculated.
+                      (snapshots/(date+'.json')).write_bytes(day_raw)
+                  _,after=fetcher('/api/health')
+                  if health_identity(after)!=(refresh_at,build): raise ValueError('Source changed during download; retry the whole publication')
+                  index=[]
+                  for p in sorted(snapshots.glob('*.json')):
+                      if p.name=='manifest.json':continue
+                      content=p.read_bytes();data=json.loads(content)
+                      index.append({'path':'snapshots/'+p.name,'bytes':len(content),'sha256':hashlib.sha256(content).hexdigest(),
+                                    'generatedAt':data['generatedAt'],'sourceRefreshAt':data['lastSuccessfulRefreshAt'],
+                                    'matchCount':len(data['matches'])})
+                  now=dt.datetime.now(dt.timezone.utc).isoformat()
+                  manifest={'schemaVersion':'1.0','publishedSnapshotGeneratedAt':now,'source':CONFIG['source'],
+                            'sourceRefreshAt':refresh_at,'sourceBuildId':build,'files':index,
+                            'notes':['JSON files preserve the existing analysis API schema and exact response bytes.',
+                                     'Date files no longer in the rolling source window retain their last valid snapshot; they are not a final-results ledger.']}
+                  (snapshots/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+                  (stage/'.nojekyll').touch()
+                  if sum(p.stat().st_size for p in stage.rglob('*') if p.is_file())>CONFIG['maxSiteBytes']: raise ValueError('Pages artifact approaching capacity; preserve previous publication')
+                  # Local directory swap; externally GitHub Pages swaps the entire artifact.
+                  backup=pathlib.Path(tmp)/'previous'
+                  if output.exists(): output.rename(backup)
+                  try:stage.rename(output)
+                  except BaseException:
+                      if backup.exists():backup.rename(output)
+                      raise
+              return {'changed':True,'sourceRefreshAt':refresh_at,'sourceBuildId':build,'matchCount':len(latest['matches']),'files':len(index)}
+          
+          
+          def main():
+              parser=argparse.ArgumentParser();parser.add_argument('--output',default=str(ROOT/'site'));parser.add_argument('--github-output')
+              args=parser.parse_args();result=publish(args.output)
+              if args.github_output:
+                  with open(args.github_output,'a') as stream:stream.write('changed='+str(result['changed']).lower()+'\n')
+              print(json.dumps(result))
+          
+          
+          if __name__=='__main__':main()
+          PY
+      - name: Retain sanitized snapshots in the public repository
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- site
+          git diff --cached --quiet && exit 0
+          git commit -m 'Publish validated football JSON snapshots'
+          git push origin HEAD:main
+      - name: Configure Pages
+        if: steps.sync.outputs.changed == 'true' || github.event_name != 'schedule'
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+      - name: Upload only public JSON artifacts
+        if: steps.sync.outputs.changed == 'true' || github.event_name != 'schedule'
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        with:
+          path: site
+          retention-days: 1
+      - name: Atomically deploy GitHub Pages
+        if: steps.sync.outputs.changed == 'true' || github.event_name != 'schedule'
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
