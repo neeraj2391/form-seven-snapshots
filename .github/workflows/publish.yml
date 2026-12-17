@@ -211,12 +211,19 @@ jobs:
         if: steps.sync.outputs.changed == 'true' || github.event_name != 'schedule'
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: site
           retention-days: 1
+      - name: Allow the uploaded artifact to become visible
+        if: steps.sync.outputs.changed == 'true' || github.event_name != 'schedule'
+        # Pages can briefly miss a finalized artifact. See actions/deploy-pages#451.
+        run: sleep 60
       - name: Atomically deploy GitHub Pages
         if: steps.sync.outputs.changed == 'true' || github.event_name != 'schedule'
         id: deployment
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
       - name: Verify published raw JSON from the runner
         if: steps.deployment.outcome == 'success'
         env:
