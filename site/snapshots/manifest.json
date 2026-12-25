@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0",
-  "publishedSnapshotGeneratedAt": "2026-12-24T17:55:01.877724+00:00",
+  "publishedSnapshotGeneratedAt": "2026-12-25T16:51:01.182697+00:00",
   "source": "https://premier-league-form-seven-sg.shadybread18.chatgpt.site",
-  "sourceRefreshAt": "2026-12-24T14:03:58.733Z",
-  "sourceBuildId": "bfdc72b83224a9b9f40cac3e4b25f80dc8bdee052d32ebed69bb826c738f8900",
+  "sourceRefreshAt": "2026-12-25T14:07:54.942Z",
+  "sourceBuildId": "9395587bce92ea11cc35bbb3c7b69b032e4a1b0eb5d9f18279bbd35673584a5e",
   "files": [
     {
       "path": "snapshots/2026-12-14.json",
@@ -47,91 +47,99 @@
     },
     {
       "path": "snapshots/2026-12-26.json",
-      "bytes": 2121480,
-      "sha256": "9e0be0733c877138bdf91e3c93e4670d9a2fffaf70bfdc1b755e0164c827bb2c",
-      "generatedAt": "2026-12-24T14:04:15.598Z",
-      "sourceRefreshAt": "2026-12-24T14:03:58.733Z",
+      "bytes": 2235511,
+      "sha256": "4b04e5dad3b408aa57a3cb1e811787ffe11850f94e05297b67700d2bb5b9e553",
+      "generatedAt": "2026-12-25T14:08:06.571Z",
+      "sourceRefreshAt": "2026-12-25T14:07:54.942Z",
       "matchCount": 7
     },
     {
       "path": "snapshots/2026-12-27.json",
-      "bytes": 967492,
-      "sha256": "1998e474466ea852ca4733dea5abd96ca914365d142aff83f7461f786716c83b",
-      "generatedAt": "2026-12-24T14:04:15.598Z",
-      "sourceRefreshAt": "2026-12-24T14:03:58.733Z",
+      "bytes": 967561,
+      "sha256": "c5a8fe727118d9ba3bdeac3db19a3ed3ddfa19f868e45bbbdda9676e242b96e3",
+      "generatedAt": "2026-12-25T14:08:06.571Z",
+      "sourceRefreshAt": "2026-12-25T14:07:54.942Z",
       "matchCount": 3
     },
     {
       "path": "snapshots/2026-12-29.json",
-      "bytes": 970828,
-      "sha256": "218299e10998210e2c451db4f414ff509ab527a3bd7661092a8febc64b0eb54f",
-      "generatedAt": "2026-12-24T14:04:15.598Z",
-      "sourceRefreshAt": "2026-12-24T14:03:58.733Z",
+      "bytes": 970664,
+      "sha256": "c753432fa82fb5ced8c8a069de3b189556b54202ec0c9222548ef68f652792b0",
+      "generatedAt": "2026-12-25T14:08:06.571Z",
+      "sourceRefreshAt": "2026-12-25T14:07:54.942Z",
       "matchCount": 3
     },
     {
       "path": "snapshots/2026-12-30.json",
-      "bytes": 2108060,
-      "sha256": "9583685476823b852e8b9133576048973166177484b7753ef216d2669eadd158",
-      "generatedAt": "2026-12-24T14:04:15.598Z",
-      "sourceRefreshAt": "2026-12-24T14:03:58.733Z",
+      "bytes": 2108043,
+      "sha256": "693aa36bfe7758c66522fe3b95509ecd5917b0cd3adb00dcb56deb50018c97df",
+      "generatedAt": "2026-12-25T14:08:06.571Z",
+      "sourceRefreshAt": "2026-12-25T14:07:54.942Z",
       "matchCount": 7
     },
     {
       "path": "snapshots/2027-01-01.json",
-      "bytes": 230897,
-      "sha256": "cf03210512ff215001b48525483b6899c16eaa6b5d23a8376563eabb3e27bf6c",
-      "generatedAt": "2026-12-24T14:04:15.598Z",
-      "sourceRefreshAt": "2026-12-24T14:03:58.733Z",
+      "bytes": 330730,
+      "sha256": "6236eac4fb4ba540ce5bb6c567dd13d065cd6827d5831bcc1fb6e0e9791f6536",
+      "generatedAt": "2026-12-25T14:08:06.571Z",
+      "sourceRefreshAt": "2026-12-25T14:07:54.942Z",
       "matchCount": 1
     },
     {
       "path": "snapshots/2027-01-02.json",
-      "bytes": 4232814,
-      "sha256": "4eb8b7911ce869a690dd81e842bc9b5b2a82672ed792aa3ba8ee8d62ea5816e5",
-      "generatedAt": "2026-12-24T14:04:15.598Z",
-      "sourceRefreshAt": "2026-12-24T14:03:58.733Z",
+      "bytes": 4518656,
+      "sha256": "3f044d67f6b3aa10a26566306dcae101e8b3f118558f0e15f37ec7a8abd0bf07",
+      "generatedAt": "2026-12-25T14:08:06.571Z",
+      "sourceRefreshAt": "2026-12-25T14:07:54.942Z",
       "matchCount": 21
     },
     {
       "path": "snapshots/2027-01-03.json",
-      "bytes": 3347771,
-      "sha256": "c346bb87c404608d2ab0b43bd87d64d285f25faa284598b83e9c4d9d3e0c6340",
-      "generatedAt": "2026-12-24T14:04:15.598Z",
-      "sourceRefreshAt": "2026-12-24T14:03:58.733Z",
+      "bytes": 3347720,
+      "sha256": "082b7b031217b2ce80ae6c6076d1e66aa9c582556b38e5322ac7a731e9ba26ee",
+      "generatedAt": "2026-12-25T14:08:06.571Z",
+      "sourceRefreshAt": "2026-12-25T14:07:54.942Z",
       "matchCount": 16
     },
     {
       "path": "snapshots/2027-01-04.json",
-      "bytes": 218974,
-      "sha256": "ddecc651c987df090754da031eca9a7395dc01042acf928602b8c1d38e8207fc",
-      "generatedAt": "2026-12-24T14:04:15.598Z",
-      "sourceRefreshAt": "2026-12-24T14:03:58.733Z",
+      "bytes": 218950,
+      "sha256": "4991429a20c3aee7d4b6a7ebfa95ce09852ec546398babe9c2d0f9ffdbac8fd3",
+      "generatedAt": "2026-12-25T14:08:06.571Z",
+      "sourceRefreshAt": "2026-12-25T14:07:54.942Z",
       "matchCount": 1
     },
     {
       "path": "snapshots/2027-01-05.json",
-      "bytes": 1706227,
-      "sha256": "a18bd190f49574ab6ad46a2333d457b08bafcab7d343eb6e6502325031e556b1",
-      "generatedAt": "2026-12-24T14:04:15.598Z",
-      "sourceRefreshAt": "2026-12-24T14:03:58.733Z",
+      "bytes": 1706135,
+      "sha256": "f225937135d4718e8c02f41cdb6a52adf06b7bc384f89b7e61f22477528fe454",
+      "generatedAt": "2026-12-25T14:08:06.571Z",
+      "sourceRefreshAt": "2026-12-25T14:07:54.942Z",
       "matchCount": 8
     },
     {
       "path": "snapshots/2027-01-06.json",
-      "bytes": 1861688,
-      "sha256": "b7d330da31feb87c530a51e7c9bdb15c9377d820c7f88859f9c3999d2f5b4a95",
-      "generatedAt": "2026-12-24T14:04:15.598Z",
-      "sourceRefreshAt": "2026-12-24T14:03:58.733Z",
+      "bytes": 1861658,
+      "sha256": "2247f466068d082a537ce09dd8afa4ecfcc4dfed55b08cf3c48d30131e51e701",
+      "generatedAt": "2026-12-25T14:08:06.571Z",
+      "sourceRefreshAt": "2026-12-25T14:07:54.942Z",
       "matchCount": 9
     },
     {
+      "path": "snapshots/2027-01-07.json",
+      "bytes": 692509,
+      "sha256": "ee8cac104c0975517539aaf7847527497592173054fde1290e4278c6e6256f75",
+      "generatedAt": "2026-12-25T14:08:06.571Z",
+      "sourceRefreshAt": "2026-12-25T14:07:54.942Z",
+      "matchCount": 3
+    },
+    {
       "path": "snapshots/latest.json",
-      "bytes": 13104811,
-      "sha256": "96faf5d08f32c48b1d86554772e095cee1d914afac49bfb40451a9ea24625b35",
-      "generatedAt": "2026-12-24T14:04:15.598Z",
-      "sourceRefreshAt": "2026-12-24T14:03:58.733Z",
-      "matchCount": 76
+      "bytes": 13933605,
+      "sha256": "5970680d5bc01e386be23178899b27210bac85583de19c5a822f35617691f447",
+      "generatedAt": "2026-12-25T14:08:06.571Z",
+      "sourceRefreshAt": "2026-12-25T14:07:54.942Z",
+      "matchCount": 79
     }
   ],
   "notes": [
