@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0",
-  "publishedSnapshotGeneratedAt": "2026-12-28T17:40:14.115647+00:00",
+  "publishedSnapshotGeneratedAt": "2026-12-29T01:18:25.796607+00:00",
   "source": "https://premier-league-form-seven-sg.shadybread18.chatgpt.site",
   "sourceRefreshAt": "2026-12-28T14:04:01.901Z",
-  "sourceBuildId": "2b1be3a1ba0477e0a2f8171a82a498c523c9b5b4a9efe7668e15582eda97dde6",
+  "sourceBuildId": "8d9924f1ff32cbf97aedc1decb5f89ac9abb7384556420080677edd1a84fe95a",
   "files": [
     {
       "path": "snapshots/2026-12-14.json",
@@ -64,104 +64,104 @@
     {
       "path": "snapshots/2026-12-29.json",
       "bytes": 1015984,
-      "sha256": "f4e7b691cfab03c8ad82ad68a12c1522b811d521654c4ebc01e323ccc8532e25",
-      "generatedAt": "2026-12-28T14:04:19.392Z",
+      "sha256": "8a220ee6d653224845c8a5ec24bf15e6d486647d8f289021092cfcf2008b3cee",
+      "generatedAt": "2026-12-29T01:15:54.621Z",
       "sourceRefreshAt": "2026-12-28T14:04:01.901Z",
       "matchCount": 3
     },
     {
       "path": "snapshots/2026-12-30.json",
       "bytes": 2109447,
-      "sha256": "82eb45e0edb6a68fe94b6b95769ffe083a0f6ba3fde856ebe34c31b37718e001",
-      "generatedAt": "2026-12-28T14:04:19.392Z",
+      "sha256": "e0e077976f96db1372c68fb1cd5a9e46e012f16f937513b38a5ce025e299b9a8",
+      "generatedAt": "2026-12-29T01:15:54.621Z",
       "sourceRefreshAt": "2026-12-28T14:04:01.901Z",
       "matchCount": 7
     },
     {
       "path": "snapshots/2027-01-01.json",
       "bytes": 332639,
-      "sha256": "a42da4f56ed934dd8fa5a3100b6e80b02935d8405a194275b8f317c5bb461a49",
-      "generatedAt": "2026-12-28T14:04:19.392Z",
+      "sha256": "0c5f8116827ff9e35119d055b62955cf2e47a0fe8b13afe66d3d8db57e0b2276",
+      "generatedAt": "2026-12-29T01:15:54.621Z",
       "sourceRefreshAt": "2026-12-28T14:04:01.901Z",
       "matchCount": 1
     },
     {
       "path": "snapshots/2027-01-02.json",
       "bytes": 6148690,
-      "sha256": "8f97b15d1a77b146746e439d2afe883d19f2ad555ffe9072da9583109afd732d",
-      "generatedAt": "2026-12-28T14:04:19.392Z",
+      "sha256": "e0061e90972a4ea5da5aea95fd6a2d5b487113c99d5474f3ea285965ee403dbe",
+      "generatedAt": "2026-12-29T01:15:54.621Z",
       "sourceRefreshAt": "2026-12-28T14:04:01.901Z",
       "matchCount": 21
     },
     {
       "path": "snapshots/2027-01-03.json",
       "bytes": 4603608,
-      "sha256": "b0a39200ec6678b7659272f1ff2efb018aeaa50ac7d8ce24a8d521786a7b901a",
-      "generatedAt": "2026-12-28T14:04:19.392Z",
+      "sha256": "1f76fb73cfb054d5ef9fe32462aaa862ca020fbea3e44501db923577d8f89faa",
+      "generatedAt": "2026-12-29T01:15:54.621Z",
       "sourceRefreshAt": "2026-12-28T14:04:01.901Z",
       "matchCount": 16
     },
     {
       "path": "snapshots/2027-01-04.json",
       "bytes": 312500,
-      "sha256": "aa6517107446f12fb98252258f2e15bdc9f96268d037e2141e09f67b0dc91363",
-      "generatedAt": "2026-12-28T14:04:19.392Z",
+      "sha256": "db2129ec8a29a4f8e20816b424d60c42182d89df4b8bcc7738faceb78ad8f257",
+      "generatedAt": "2026-12-29T01:15:54.621Z",
       "sourceRefreshAt": "2026-12-28T14:04:01.901Z",
       "matchCount": 1
     },
     {
       "path": "snapshots/2027-01-05.json",
       "bytes": 1698998,
-      "sha256": "d9bf337c091daa06917d844ed0bfb36b593250461dc2d3cf0efea701214d9048",
-      "generatedAt": "2026-12-28T14:04:19.392Z",
+      "sha256": "6ab88223a7c9ac7980f7f1cbe784f2d155eb05f3a44e352f4b53e3eda81f6a25",
+      "generatedAt": "2026-12-29T01:15:54.621Z",
       "sourceRefreshAt": "2026-12-28T14:04:01.901Z",
       "matchCount": 8
     },
     {
       "path": "snapshots/2027-01-06.json",
       "bytes": 1878302,
-      "sha256": "134ce13b08dbe210656f0b681abc06754a5fbdb63a42603d758953257f45553d",
-      "generatedAt": "2026-12-28T14:04:19.392Z",
+      "sha256": "8c06cd7cff7113d8cee107c841769639c481ddb9af7f388b2cac75f91645a831",
+      "generatedAt": "2026-12-29T01:15:54.621Z",
       "sourceRefreshAt": "2026-12-28T14:04:01.901Z",
       "matchCount": 9
     },
     {
       "path": "snapshots/2027-01-07.json",
       "bytes": 697390,
-      "sha256": "16e70ba0b28269276422e2ac91d23b11c963ccabe9e5b2c89d950b7a718019a6",
-      "generatedAt": "2026-12-28T14:04:19.392Z",
+      "sha256": "00b409bce438e8dc645b9c4070bd758adcf95b8d355b1bfe24c2e6ac288073e9",
+      "generatedAt": "2026-12-29T01:15:54.621Z",
       "sourceRefreshAt": "2026-12-28T14:04:01.901Z",
       "matchCount": 3
     },
     {
       "path": "snapshots/2027-01-08.json",
       "bytes": 658500,
-      "sha256": "b188dc493596e33f2f3ae57c36e98f2aac8484764d1c37257d2e0027509c99b9",
-      "generatedAt": "2026-12-28T14:04:19.392Z",
+      "sha256": "f630c8ee21f554883a32b78b61060c8b804cce14a96b7ca1bdb72c3860595efb",
+      "generatedAt": "2026-12-29T01:15:54.621Z",
       "sourceRefreshAt": "2026-12-28T14:04:01.901Z",
       "matchCount": 3
     },
     {
       "path": "snapshots/2027-01-09.json",
       "bytes": 3325845,
-      "sha256": "b246cf090aa743ff8d1d6b7d0d90991f3996189a2173c8d0cab6427262873cd2",
-      "generatedAt": "2026-12-28T14:04:19.392Z",
+      "sha256": "7b45d2d25c4e094ac2822fe60678b0059b61b56e17e606d65817d8304ca1b322",
+      "generatedAt": "2026-12-29T01:15:54.621Z",
       "sourceRefreshAt": "2026-12-28T14:04:01.901Z",
       "matchCount": 16
     },
     {
       "path": "snapshots/2027-01-10.json",
       "bytes": 3339998,
-      "sha256": "7f23216fad55b1439381ad4c262cabe38e9cb3524aa2cb456bd08615b4abd1f2",
-      "generatedAt": "2026-12-28T14:04:19.392Z",
+      "sha256": "347018e56be93180e3f5112a800e8a2eebfc6c789c93baa5ea3b17883504fed3",
+      "generatedAt": "2026-12-29T01:15:54.621Z",
       "sourceRefreshAt": "2026-12-28T14:04:01.901Z",
       "matchCount": 16
     },
     {
       "path": "snapshots/latest.json",
       "bytes": 19603444,
-      "sha256": "b60cd9794f1ca27807a82c8ec0923c332043fc3e4d93e1f460d85ac838728f47",
-      "generatedAt": "2026-12-28T14:04:19.392Z",
+      "sha256": "71a41cd4da58ae64ac22bcb830232c0c669f0d86396cf9779908d5ee1a8cabea",
+      "generatedAt": "2026-12-29T01:15:54.621Z",
       "sourceRefreshAt": "2026-12-28T14:04:01.901Z",
       "matchCount": 104
     }
